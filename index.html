@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Mini Checkout</h1>
+
+    <section aria-labelledby="products-heading">
+      <h2 id="products-heading">Products</h2>
+      <ul id="products" class="products"></ul>
+    </section>
+
+    <section aria-labelledby="cart-heading">
+      <h2 id="cart-heading">Your cart</h2>
+      <p id="cart-empty" data-testid="cart-empty">Your cart is empty.</p>
+      <table id="cart-table" data-testid="cart-table" hidden>
+        <thead>
+          <tr><th>Item</th><th>Price</th><th>Qty</th><th>Line total</th><th></th></tr>
+        </thead>
+        <tbody id="cart-body"></tbody>
+      </table>
+      <p class="total">Order total: <strong id="order-total" data-testid="order-total">$0.00</strong></p>
+    </section>
+
+    <section aria-labelledby="details-heading">
+      <h2 id="details-heading">Your details</h2>
+      <form id="checkout-form" data-testid="checkout-form" novalidate>
+        <label for="customer-name">Full name <span aria-hidden="true">*</span></label>
+        <input id="customer-name" name="customerName" type="text" autocomplete="name"
+               required aria-required="true" aria-describedby="name-error" data-testid="customer-name">
+        <p id="name-error" class="field-error" data-testid="name-error" role="alert" hidden></p>
+
+        <p id="cart-error" class="field-error" data-testid="cart-error" role="alert" hidden></p>
+
+        <button id="place-order" type="submit" data-testid="place-order">Place Order</button>
+      </form>
+    </section>
+
+    <section id="confirmation" class="confirmation" data-testid="confirmation" role="status" hidden>
+      <h2 id="confirmation-heading" tabindex="-1" data-testid="confirmation-heading">Order confirmed</h2>
+      <p>Thanks, <span id="confirm-name" data-testid="confirm-name"></span>!
+         Your order reference is <strong id="order-ref" data-testid="order-ref"></strong>.</p>
+      <p>Amount: <span id="confirm-total" data-testid="confirm-total"></span></p>
+      <button id="new-order" type="button" data-testid="new-order">Start a new order</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
