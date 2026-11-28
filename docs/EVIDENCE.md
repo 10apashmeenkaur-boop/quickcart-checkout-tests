@@ -35,6 +35,7 @@ These are regenerated on every `npm test`.
 | [MT-01.png](evidence/manual/MT-01.png) | MT-01 | Empty cart + name: empty-cart error, name kept, no order |
 | [MT-02.png](evidence/manual/MT-02.png) | MT-02 | Rapid double-click: one confirmation `ORD-2E292C55`, Ceramic Mug ×2, $25.00, Place Order disabled, `window.__ordersPlaced` → 1 |
 | [MT-03.png](evidence/manual/MT-03.png) | MT-03 | Spaces-only name: "Please enter your full name.", red border |
+| [MT-04.png](evidence/manual/MT-04.png) | MT-04 (after fix, final UI) | Notebook removed on the first click; Ceramic Mug ×3, total $37.50, Notebook card back to ADD |
 | [MT-05-150-typed.png](evidence/manual/MT-05-150-typed.png) | MT-05 | 150 typed in the bill box |
 | [MT-05-150.png](evidence/manual/MT-05-150.png) | MT-05 | Clamped to 99, total $791.01, "Max 99 per item" on the product card |
 | [MT-05-2.5-typed.png](evidence/manual/MT-05-2.5-typed.png) | MT-05 | 2.5 typed in the bill box |
@@ -42,5 +43,7 @@ These are regenerated on every `npm test`.
 | [MT-05-0-typed.png](evidence/manual/MT-05-0-typed.png) | MT-05 | 0 typed in the bill box |
 | [MT-05-0.png](evidence/manual/MT-05-0.png) | MT-05 | Item removed, cart empty, card back to ADD |
 
-MT-04, MT-06 and the -1 case in MT-05 have no screenshots. Their results are recorded in
-[TEST_PLAN.md §7](TEST_PLAN.md). MT-04's failure is shown by DEF-01-before.png.
+MT-01 to MT-05 were captured before the style-only polish, and MT-04.png after the fix on the
+final UI. The first MT-04 run, the manual re-check that reproduced DEF-01, MT-06 and the -1 case
+in MT-05 have no screenshots; their results are recorded in [TEST_PLAN.md §7](TEST_PLAN.md).
+DEF-01's before state is shown by the automated DEF-01-before.png.

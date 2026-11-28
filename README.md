@@ -177,14 +177,16 @@ Evidence screenshots (written by the tests):
 
 ## Manual test evidence
 
-These were captured in Chrome on 29 Nov 2026, before the style-only polish, so they show the
-earlier yellow header.
+These were captured in Chrome on 29 Nov 2026. MT-01 to MT-05 were taken before the style-only
+polish, so they show the earlier yellow header. MT-04.png was taken after the DEF-01 fix, on the
+final UI.
 
 | File | Test | Shows |
 |---|---|---|
 | [MT-01.png](docs/evidence/manual/MT-01.png) | MT-01 | Empty cart + name: "Your cart is empty…" error, name kept, total $0.00, no order |
 | [MT-02.png](docs/evidence/manual/MT-02.png) | MT-02 | After a rapid double-click: one confirmation `ORD-2E292C55`, Ceramic Mug ×2, $25.00, Place Order disabled, console `window.__ordersPlaced` → 1 |
 | [MT-03.png](docs/evidence/manual/MT-03.png) | MT-03 | Spaces-only name: "Please enter your full name.", red border on the field |
+| [MT-04.png](docs/evidence/manual/MT-04.png) | MT-04 | After the DEF-01 fix, on the final UI: Notebook removed on the first click, Ceramic Mug ×3, total $37.50 |
 | [MT-05-150-typed.png](docs/evidence/manual/MT-05-150-typed.png) | MT-05 | 150 typed in the Notebook bill box, before leaving it |
 | [MT-05-150.png](docs/evidence/manual/MT-05-150.png) | MT-05 | After: clamped to 99, total $791.01, "Max 99 per item" on the product card only |
 | [MT-05-2.5-typed.png](docs/evidence/manual/MT-05-2.5-typed.png) | MT-05 | 2.5 typed in the bill box, before leaving it |

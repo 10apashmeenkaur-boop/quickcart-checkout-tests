@@ -126,7 +126,7 @@ Run by hand in Chrome on 29 Nov 2026, against `index.html` served locally. Scree
 | MT-01 | Empty cart | Leave the cart empty, type a name, click Place Order | Checkout blocked, clear message, name kept, no order | Empty-cart error shown, name kept, no order placed | **PASS** | MT-01.png |
 | MT-02 | Rapid double-click | Add items, type a name, double-click Place Order | Exactly one confirmation; button locked | One confirmation (`ORD-2E292C55`, Ceramic Mug ×2, `$25.00`), button disabled, `window.__ordersPlaced` = 1 | **PASS** | MT-02.png |
 | MT-03 | Spaces-only name | Add an item, type only spaces in Full name, click Place Order | Treated as blank; clear message | "Please enter your full name." shown, field has a red border, no order | **PASS** | MT-03.png |
-| MT-04 | Edit qty, then Remove another item | Change Mug quantity in the bill **without** pressing Tab, then click Remove on Notebook | Notebook removed in **one** click | **First run:** removed in 1 click (PASS). The quantity edit was most likely committed before the click, for example by Tab or a click elsewhere. **Re-check** after TC-10 failed (Mug qty 3, then Remove on Notebook straight away): Notebook was **not** removed on the first click and needed a second click. **After fix** (`153eada`, final UI): same steps, and the Notebook was removed on the **first** click. | **FAIL** on re-check → DEF-01; **PASS** after fix | [DEF-01-before.png](evidence/DEF-01-before.png) |
+| MT-04 | Edit qty, then Remove another item | Change Mug quantity in the bill **without** pressing Tab, then click Remove on Notebook | Notebook removed in **one** click | **First run:** removed in 1 click (PASS). The quantity edit was most likely committed before the click, for example by Tab or a click elsewhere. **Re-check** after TC-10 failed (Mug qty 3, then Remove on Notebook straight away): Notebook was **not** removed on the first click and needed a second click. **After fix** (`153eada`, final UI): same steps, and the Notebook was removed on the **first** click. | **FAIL** on re-check → DEF-01; **PASS** after fix | Before: [DEF-01-before.png](evidence/DEF-01-before.png) (automated); after: [MT-04.png](evidence/manual/MT-04.png) |
 | MT-05 | Quantity edge cases (bill box) | Type 150, 2.5, 0 and -1 in turn | No invalid quantity accepted; totals stay correct | 150 → 99, total `$791.01` (99 × $7.99); "Max 99 per item" shown on the product card, not near the bill box. 2.5 → reverted to 1 (the previous quantity), no message. 0 → item removed, card back to ADD. -1 → item removed, card back to ADD. | **PASS** with usability notes (section 9) | MT-05-150.png, MT-05-150-typed.png, MT-05-2.5.png, MT-05-2.5-typed.png, MT-05-0.png, MT-05-0-typed.png |
 | MT-06 | Reload after confirmation | Place an order, then press F5 | Fresh page; the order is not shown or placed again | Page reloaded to an empty cart, `$0.00`, no confirmation, name cleared; no order shown again | **PASS** | — |
 
@@ -142,6 +142,24 @@ Run by hand in Chrome on 29 Nov 2026, against `index.html` served locally. Scree
 | **Severity** | Low |
 | **Found by** | TC-10 (automated): failed 9 of 9 runs, 3 each on Chromium, WebKit and Pixel 7. Confirmed manually by re-running MT-04 in Chrome. |
 | **Build** | `app.js` as of commit `da36106` |
+
+**Timeline** (29 Nov 2026, IST). Times come from `git log` commit times, the headers inside the
+evidence files, and file save times. Where no exact time was recorded, the table says so.
+
+| Time | Event | Source | Evidence |
+|---|---|---|---|
+| before 01:04:40 | First manual MT-04 run: **passed** (removed in 1 click) | Recorded in commit `77efa20` at 01:04:40; the test time itself was not logged | Manual, no screenshot |
+| between 01:41:38 and 01:52 | Manual re-check of MT-04 **reproduced** the bug: a second click was needed | After commit `59dbee4` (01:41:38), before the failing run was captured; exact time not logged | Manual, no screenshot |
+| 01:52 | Failing TC-10 run captured: **9 of 9 failed** | Header of `DEF-01-before.txt`; files saved 01:53:13 | Automated |
+| 01:53:20 | TC-10 committed while failing, with `DEF-01-before.txt` and `.png` | Commit `da36106` | Automated |
+| 01:53:49 | DEF-01 reported as Open | Commit `1e87363` | — |
+| 01:54 | After the fix: TC-10 **15 of 15 passed**; full suite 28 passed, 2 skipped | Header of `DEF-01-after.txt`; file saved 01:55:05 | Automated |
+| 01:55:13 | Fix committed, with `DEF-01-after.txt` | Commit `153eada` | Automated |
+| 02:08 (file saved 02:09:01) | Manual MT-04 re-test after the fix: Notebook removed on the **first** click, total `$37.50` | Capture time as stated by the tester; save time of `MT-04.png` | Manual, [MT-04.png](evidence/manual/MT-04.png) |
+
+**Evidence types:** the **before** evidence is **automated** only (TC-10 output and its failure
+screenshot); the manual re-check that reproduced the bug has no screenshot. The **after**
+evidence is **automated + manual** (`DEF-01-after.txt` and `MT-04.png`).
 
 **Steps to reproduce**
 1. Open the page with an empty cart.
@@ -175,8 +193,9 @@ leaving the box first.
 - [DEF-01-after.txt](evidence/DEF-01-after.txt): after the fix, TC-10 passed 15 of 15
   (`--repeat-each=5` on Chromium, WebKit and Pixel 7), and the full suite had 28 passed,
   2 skipped, 0 failed.
-- Manual MT-04 re-test after the fix, in Chrome on the final UI: the Notebook was removed on
-  the first click.
+- [MT-04.png](evidence/manual/MT-04.png): the manual MT-04 re-test after the fix, in Chrome on
+  the final UI. The Notebook was removed on the first click, leaving Ceramic Mug ×3 and a total
+  of `$37.50`.
 
 **Fix (`153eada`):** `render()` now creates each bill row once and updates its quantity, line
 total and disabled state in place. A row is removed only when its item leaves the cart. The
