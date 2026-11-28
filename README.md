@@ -1,3 +1,5 @@
+[![Playwright tests](https://github.com/10apashmeenkaur-boop/quickcart-checkout-tests/actions/workflows/tests.yml/badge.svg)](https://github.com/10apashmeenkaur-boop/quickcart-checkout-tests/actions/workflows/tests.yml)
+
 QuickCart is a frontend-only checkout built to demonstrate SDET skills: risk-based test planning, reliable Playwright automation, manual exploratory testing and evidence-driven results.
 
 # QuickCart Mini Checkout — Browser Test Suite
