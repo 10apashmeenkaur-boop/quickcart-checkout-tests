@@ -155,7 +155,7 @@ evidence files, and file save times. Where no exact time was recorded, the table
 | 01:53:49 | DEF-01 reported as Open | Commit `1e87363` | — |
 | 01:54 | After the fix: TC-10 **15 of 15 passed**; full suite 28 passed, 2 skipped | Header of `DEF-01-after.txt`; file saved 01:55:05 | Automated |
 | 01:55:13 | Fix committed, with `DEF-01-after.txt` | Commit `153eada` | Automated |
-| 02:08 (file saved 02:09:01) | Manual MT-04 re-test after the fix: Notebook removed on the **first** click, total `$37.50` | Capture time as stated by the tester; save time of `MT-04.png` | Manual, [MT-04.png](evidence/manual/MT-04.png) |
+| 02:08 (taskbar clock in original capture; file saved 02:09:01) | Manual MT-04 re-test after the fix: Notebook removed on the **first** click, total `$37.50` | `MT-04.png` (browser tab bar and taskbar cropped out) | Manual, [MT-04.png](evidence/manual/MT-04.png) |
 
 **Evidence types:** the **before** evidence is **automated** only (TC-10 output and its failure
 screenshot); the manual re-check that reproduced the bug has no screenshot. The **after**
