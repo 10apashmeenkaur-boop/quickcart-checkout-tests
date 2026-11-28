@@ -1,0 +1,378 @@
+# DEF-01 BEFORE fix — npx playwright test -g "TC-10" --repeat-each=3 --reporter=list
+# 2026-11-29 01:52 IST, app.js at 59dbee4
+
+
+Running 9 tests using 3 workers
+
+  x  1 [chromium] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click (6.1s)
+  x  2 [chromium] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click (6.2s)
+  x  3 [chromium] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click (6.1s)
+  x  6 [webkit] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click (6.8s)
+  x  4 [webkit] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click (6.8s)
+  x  5 [webkit] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click (6.9s)
+  x  8 [mobile] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click (6.0s)
+  x  9 [mobile] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click (6.0s)
+  x  7 [mobile] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click (6.1s)
+
+
+  1) [chromium] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('cart-row-notebook')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('cart-row-notebook') with timeout 5000ms
+      - waiting for getByTestId('cart-row-notebook')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      206 |     await page.getByRole('button', { name: 'Remove Dotted Notebook' }).click(); // exactly one click
+      207 |
+    > 208 |     await expect(page.getByTestId('cart-row-notebook')).toHaveCount(0);
+          |                                                         ^
+      209 |     await expect(page.getByTestId('add-notebook')).toBeVisible();
+      210 |     await expect(page.getByTestId('qty-mug')).toHaveValue('3');
+      211 |     await expect(page.getByTestId('line-total-mug')).toHaveText('$37.50');
+        at C:\Users\LENOVO\OneDrive\Desktop\mini-checkout\tests\checkout.spec.js:208:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('cart-row-notebook')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('cart-row-notebook') with timeout 5000ms
+      - waiting for getByTestId('cart-row-notebook')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      206 |     await page.getByRole('button', { name: 'Remove Dotted Notebook' }).click(); // exactly one click
+      207 |
+    > 208 |     await expect(page.getByTestId('cart-row-notebook')).toHaveCount(0);
+          |                                                         ^
+      209 |     await expect(page.getByTestId('add-notebook')).toBeVisible();
+      210 |     await expect(page.getByTestId('qty-mug')).toHaveValue('3');
+      211 |     await expect(page.getByTestId('line-total-mug')).toHaveText('$37.50');
+        at C:\Users\LENOVO\OneDrive\Desktop\mini-checkout\tests\checkout.spec.js:208:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-chromium-repeat1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-chromium-repeat1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-chromium-repeat1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-chromium-repeat1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('cart-row-notebook')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('cart-row-notebook') with timeout 5000ms
+      - waiting for getByTestId('cart-row-notebook')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      206 |     await page.getByRole('button', { name: 'Remove Dotted Notebook' }).click(); // exactly one click
+      207 |
+    > 208 |     await expect(page.getByTestId('cart-row-notebook')).toHaveCount(0);
+          |                                                         ^
+      209 |     await expect(page.getByTestId('add-notebook')).toBeVisible();
+      210 |     await expect(page.getByTestId('qty-mug')).toHaveValue('3');
+      211 |     await expect(page.getByTestId('line-total-mug')).toHaveText('$37.50');
+        at C:\Users\LENOVO\OneDrive\Desktop\mini-checkout\tests\checkout.spec.js:208:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-chromium-repeat2\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-chromium-repeat2\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-chromium-repeat2\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-chromium-repeat2\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [webkit] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('cart-row-notebook')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('cart-row-notebook') with timeout 5000ms
+      - waiting for getByTestId('cart-row-notebook')
+        13 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      206 |     await page.getByRole('button', { name: 'Remove Dotted Notebook' }).click(); // exactly one click
+      207 |
+    > 208 |     await expect(page.getByTestId('cart-row-notebook')).toHaveCount(0);
+          |                                                         ^
+      209 |     await expect(page.getByTestId('add-notebook')).toBeVisible();
+      210 |     await expect(page.getByTestId('qty-mug')).toHaveValue('3');
+      211 |     await expect(page.getByTestId('line-total-mug')).toHaveText('$37.50');
+        at C:\Users\LENOVO\OneDrive\Desktop\mini-checkout\tests\checkout.spec.js:208:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-webkit\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-webkit\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-webkit\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [webkit] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('cart-row-notebook')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('cart-row-notebook') with timeout 5000ms
+      - waiting for getByTestId('cart-row-notebook')
+        13 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      206 |     await page.getByRole('button', { name: 'Remove Dotted Notebook' }).click(); // exactly one click
+      207 |
+    > 208 |     await expect(page.getByTestId('cart-row-notebook')).toHaveCount(0);
+          |                                                         ^
+      209 |     await expect(page.getByTestId('add-notebook')).toBeVisible();
+      210 |     await expect(page.getByTestId('qty-mug')).toHaveValue('3');
+      211 |     await expect(page.getByTestId('line-total-mug')).toHaveText('$37.50');
+        at C:\Users\LENOVO\OneDrive\Desktop\mini-checkout\tests\checkout.spec.js:208:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-webkit-repeat1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-webkit-repeat1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-webkit-repeat1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-webkit-repeat1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [webkit] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('cart-row-notebook')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('cart-row-notebook') with timeout 5000ms
+      - waiting for getByTestId('cart-row-notebook')
+        13 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      206 |     await page.getByRole('button', { name: 'Remove Dotted Notebook' }).click(); // exactly one click
+      207 |
+    > 208 |     await expect(page.getByTestId('cart-row-notebook')).toHaveCount(0);
+          |                                                         ^
+      209 |     await expect(page.getByTestId('add-notebook')).toBeVisible();
+      210 |     await expect(page.getByTestId('qty-mug')).toHaveValue('3');
+      211 |     await expect(page.getByTestId('line-total-mug')).toHaveText('$37.50');
+        at C:\Users\LENOVO\OneDrive\Desktop\mini-checkout\tests\checkout.spec.js:208:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-webkit-repeat2\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-webkit-repeat2\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-webkit-repeat2\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-webkit-repeat2\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [mobile] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('cart-row-notebook')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('cart-row-notebook') with timeout 5000ms
+      - waiting for getByTestId('cart-row-notebook')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      206 |     await page.getByRole('button', { name: 'Remove Dotted Notebook' }).click(); // exactly one click
+      207 |
+    > 208 |     await expect(page.getByTestId('cart-row-notebook')).toHaveCount(0);
+          |                                                         ^
+      209 |     await expect(page.getByTestId('add-notebook')).toBeVisible();
+      210 |     await expect(page.getByTestId('qty-mug')).toHaveValue('3');
+      211 |     await expect(page.getByTestId('line-total-mug')).toHaveText('$37.50');
+        at C:\Users\LENOVO\OneDrive\Desktop\mini-checkout\tests\checkout.spec.js:208:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-mobile\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-mobile\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [mobile] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('cart-row-notebook')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('cart-row-notebook') with timeout 5000ms
+      - waiting for getByTestId('cart-row-notebook')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      206 |     await page.getByRole('button', { name: 'Remove Dotted Notebook' }).click(); // exactly one click
+      207 |
+    > 208 |     await expect(page.getByTestId('cart-row-notebook')).toHaveCount(0);
+          |                                                         ^
+      209 |     await expect(page.getByTestId('add-notebook')).toBeVisible();
+      210 |     await expect(page.getByTestId('qty-mug')).toHaveValue('3');
+      211 |     await expect(page.getByTestId('line-total-mug')).toHaveText('$37.50');
+        at C:\Users\LENOVO\OneDrive\Desktop\mini-checkout\tests\checkout.spec.js:208:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-mobile-repeat1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-mobile-repeat1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-mobile-repeat1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-mobile-repeat1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [mobile] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('cart-row-notebook')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('cart-row-notebook') with timeout 5000ms
+      - waiting for getByTestId('cart-row-notebook')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      206 |     await page.getByRole('button', { name: 'Remove Dotted Notebook' }).click(); // exactly one click
+      207 |
+    > 208 |     await expect(page.getByTestId('cart-row-notebook')).toHaveCount(0);
+          |                                                         ^
+      209 |     await expect(page.getByTestId('add-notebook')).toBeVisible();
+      210 |     await expect(page.getByTestId('qty-mug')).toHaveValue('3');
+      211 |     await expect(page.getByTestId('line-total-mug')).toHaveText('$37.50');
+        at C:\Users\LENOVO\OneDrive\Desktop\mini-checkout\tests\checkout.spec.js:208:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-mobile-repeat2\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-mobile-repeat2\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-mobile-repeat2\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\checkout-Extra-regression--1a813-moves-the-item-in-one-click-mobile-repeat2\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9 failed
+    [chromium] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+    [chromium] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+    [chromium] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+    [webkit] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+    [webkit] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+    [webkit] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+    [mobile] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+    [mobile] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 
+    [mobile] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-10 editing a quantity then clicking Remove removes the item in one click 

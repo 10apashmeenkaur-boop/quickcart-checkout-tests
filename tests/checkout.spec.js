@@ -196,6 +196,22 @@ test.describe('Extra regression checks', () => {
     await expect(page.getByTestId('max-msg-mug')).toBeHidden();
   });
 
+  test('TC-10 editing a quantity then clicking Remove removes the item in one click', async ({ page }) => {
+    // Automates MT-04: the quantity change is committed by the same click that hits Remove
+    // (no Tab first), so the bill re-renders while that click is in progress.
+    await page.getByTestId('add-mug').click();
+    await page.getByTestId('add-notebook').click();
+
+    await page.getByLabel('Quantity of Ceramic Mug', { exact: true }).fill('3');
+    await page.getByRole('button', { name: 'Remove Dotted Notebook' }).click(); // exactly one click
+
+    await expect(page.getByTestId('cart-row-notebook')).toHaveCount(0);
+    await expect(page.getByTestId('add-notebook')).toBeVisible();
+    await expect(page.getByTestId('qty-mug')).toHaveValue('3');
+    await expect(page.getByTestId('line-total-mug')).toHaveText('$37.50');
+    await expect(page.getByTestId('order-total')).toHaveText('$37.50');
+  });
+
   test('TC-09 layout fits a 375px phone without horizontal scroll', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'mobile', 'mobile project only');
     await page.setViewportSize({ width: 375, height: 812 });
