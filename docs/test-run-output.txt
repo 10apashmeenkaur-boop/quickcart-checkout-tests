@@ -1,0 +1,37 @@
+
+> mini-checkout@1.0.0 test
+> playwright test
+
+
+Running 27 tests using 3 workers
+
+  ok  2 [chromium] › tests\checkout.spec.js:86:3 › Required checks › TC-03 typing a quantity updates the line total and exact order total (1.2s)
+  ok  3 [chromium] › tests\checkout.spec.js:65:3 › Required checks › TC-02 blank required name blocks checkout and keeps the cart (1.3s)
+  ok  1 [chromium] › tests\checkout.spec.js:34:3 › Required checks › TC-01 successful checkout shows a confirmation with a reference (1.5s)
+  ok  4 [chromium] › tests\checkout.spec.js:103:3 › Extra regression checks › TC-04 empty cart blocks checkout and preserves the typed name (768ms)
+  ok  5 [chromium] › tests\checkout.spec.js:116:3 › Extra regression checks › TC-05 double-clicking Place Order produces a single order (925ms)
+  ok  6 [chromium] › tests\checkout.spec.js:143:3 › Extra regression checks › TC-06 Remove in the bill empties the cart and the card returns to ADD (758ms)
+  -   9 [chromium] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-09 layout fits a 375px phone without horizontal scroll
+  ok  8 [chromium] › tests\checkout.spec.js:180:3 › Extra regression checks › TC-08 + stops at 99 and shows "Max 99 per item" (913ms)
+  ok  7 [chromium] › tests\checkout.spec.js:152:3 › Extra regression checks › TC-07 + and − buttons update line and order totals exactly (1.2s)
+  ok 10 [webkit] › tests\checkout.spec.js:86:3 › Required checks › TC-03 typing a quantity updates the line total and exact order total (3.1s)
+  ok 11 [webkit] › tests\checkout.spec.js:34:3 › Required checks › TC-01 successful checkout shows a confirmation with a reference (3.2s)
+  ok 12 [webkit] › tests\checkout.spec.js:65:3 › Required checks › TC-02 blank required name blocks checkout and keeps the cart (3.1s)
+  ok 13 [webkit] › tests\checkout.spec.js:103:3 › Extra regression checks › TC-04 empty cart blocks checkout and preserves the typed name (2.3s)
+  ok 15 [webkit] › tests\checkout.spec.js:143:3 › Extra regression checks › TC-06 Remove in the bill empties the cart and the card returns to ADD (2.7s)
+  ok 14 [webkit] › tests\checkout.spec.js:116:3 › Extra regression checks › TC-05 double-clicking Place Order produces a single order (3.1s)
+  -  18 [webkit] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-09 layout fits a 375px phone without horizontal scroll
+  ok 17 [webkit] › tests\checkout.spec.js:180:3 › Extra regression checks › TC-08 + stops at 99 and shows "Max 99 per item" (2.6s)
+  ok 16 [webkit] › tests\checkout.spec.js:152:3 › Extra regression checks › TC-07 + and − buttons update line and order totals exactly (3.8s)
+  ok 20 [mobile] › tests\checkout.spec.js:65:3 › Required checks › TC-02 blank required name blocks checkout and keeps the cart (1.1s)
+  ok 21 [mobile] › tests\checkout.spec.js:86:3 › Required checks › TC-03 typing a quantity updates the line total and exact order total (1.0s)
+  ok 22 [mobile] › tests\checkout.spec.js:103:3 › Extra regression checks › TC-04 empty cart blocks checkout and preserves the typed name (768ms)
+  ok 23 [mobile] › tests\checkout.spec.js:116:3 › Extra regression checks › TC-05 double-clicking Place Order produces a single order (918ms)
+  ok 24 [mobile] › tests\checkout.spec.js:143:3 › Extra regression checks › TC-06 Remove in the bill empties the cart and the card returns to ADD (789ms)
+  ok 25 [mobile] › tests\checkout.spec.js:152:3 › Extra regression checks › TC-07 + and − buttons update line and order totals exactly (1.2s)
+  ok 19 [mobile] › tests\checkout.spec.js:34:3 › Required checks › TC-01 successful checkout shows a confirmation with a reference (4.5s)
+  ok 26 [mobile] › tests\checkout.spec.js:180:3 › Extra regression checks › TC-08 + stops at 99 and shows "Max 99 per item" (1.0s)
+  ok 27 [mobile] › tests\checkout.spec.js:199:3 › Extra regression checks › TC-09 layout fits a 375px phone without horizontal scroll (1.1s)
+
+  2 skipped
+  25 passed (28.7s)
