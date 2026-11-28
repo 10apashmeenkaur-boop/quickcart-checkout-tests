@@ -3,51 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mini Checkout</title>
+  <title>QuickCart Checkout</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Mini Checkout</h1>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">⚡</span> QuickCart</div>
+    <div class="eta">Delivery in <strong>10 minutes</strong></div>
+  </header>
 
-    <section aria-labelledby="products-heading">
-      <h2 id="products-heading">Products</h2>
-      <ul id="products" class="products"></ul>
+  <main class="layout">
+    <section class="catalog" aria-labelledby="products-heading">
+      <h1 id="products-heading">Products</h1>
+      <ul id="products" class="product-grid"></ul>
     </section>
 
-    <section aria-labelledby="cart-heading">
-      <h2 id="cart-heading">Your cart</h2>
-      <p id="cart-empty" data-testid="cart-empty">Your cart is empty.</p>
-      <table id="cart-table" data-testid="cart-table" hidden>
-        <thead>
-          <tr><th>Item</th><th>Price</th><th>Qty</th><th>Line total</th><th></th></tr>
-        </thead>
-        <tbody id="cart-body"></tbody>
-      </table>
-      <p class="total">Order total: <strong id="order-total" data-testid="order-total">$0.00</strong></p>
-    </section>
+    <aside class="summary">
+      <section id="confirmation" class="card confirmation" data-testid="confirmation" role="status" hidden>
+        <div class="tick" aria-hidden="true">
+          <svg viewBox="0 0 52 52" width="64" height="64"><circle cx="26" cy="26" r="25"/><path d="M14 27l8 8 16-17"/></svg>
+        </div>
+        <h2 id="confirmation-heading" tabindex="-1" data-testid="confirmation-heading">Order confirmed</h2>
+        <dl class="confirm-details">
+          <dt>Reference</dt><dd><strong id="order-ref" data-testid="order-ref"></strong></dd>
+          <dt>Name</dt><dd id="confirm-name" data-testid="confirm-name"></dd>
+          <dt>Amount</dt><dd id="confirm-total" data-testid="confirm-total"></dd>
+        </dl>
+        <button id="new-order" class="btn btn-outline" type="button" data-testid="new-order">Start a new order</button>
+      </section>
 
-    <section aria-labelledby="details-heading">
-      <h2 id="details-heading">Your details</h2>
-      <form id="checkout-form" data-testid="checkout-form" novalidate>
-        <label for="customer-name">Full name <span aria-hidden="true">*</span></label>
-        <input id="customer-name" name="customerName" type="text" autocomplete="name"
-               required aria-required="true" aria-describedby="name-error" data-testid="customer-name">
-        <p id="name-error" class="field-error" data-testid="name-error" role="alert" hidden></p>
+      <section class="card bill" aria-labelledby="cart-heading">
+        <h2 id="cart-heading">Bill details</h2>
+        <p id="cart-empty" class="muted" data-testid="cart-empty">Your cart is empty.</p>
+        <table id="cart-table" class="bill-table" data-testid="cart-table" hidden>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col" class="num">Total</th></tr>
+          </thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+        <div class="bill-total">
+          <span>Order total</span>
+          <strong id="order-total" data-testid="order-total">$0.00</strong>
+        </div>
+      </section>
 
-        <p id="cart-error" class="field-error" data-testid="cart-error" role="alert" hidden></p>
+      <section class="card" aria-labelledby="details-heading">
+        <h2 id="details-heading">Your details</h2>
+        <form id="checkout-form" data-testid="checkout-form" novalidate>
+          <label for="customer-name">Full name <span class="req" aria-hidden="true">*</span></label>
+          <input id="customer-name" name="customerName" type="text" autocomplete="name"
+                 required aria-required="true" aria-describedby="name-error" data-testid="customer-name">
+          <p id="name-error" class="field-error" data-testid="name-error" role="alert" hidden></p>
 
-        <button id="place-order" type="submit" data-testid="place-order">Place Order</button>
-      </form>
-    </section>
+          <p id="cart-error" class="field-error" data-testid="cart-error" role="alert" hidden></p>
 
-    <section id="confirmation" class="confirmation" data-testid="confirmation" role="status" hidden>
-      <h2 id="confirmation-heading" tabindex="-1" data-testid="confirmation-heading">Order confirmed</h2>
-      <p>Thanks, <span id="confirm-name" data-testid="confirm-name"></span>!
-         Your order reference is <strong id="order-ref" data-testid="order-ref"></strong>.</p>
-      <p>Amount: <span id="confirm-total" data-testid="confirm-total"></span></p>
-      <button id="new-order" type="button" data-testid="new-order">Start a new order</button>
-    </section>
+          <button id="place-order" class="btn btn-primary" type="submit" data-testid="place-order">Place Order</button>
+        </form>
+      </section>
+    </aside>
   </main>
   <script src="app.js"></script>
 </body>

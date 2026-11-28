@@ -2,8 +2,8 @@
 
 // Synthetic products. Prices are stored in integer cents to avoid floating-point rounding errors.
 const PRODUCTS = [
-  { id: 'mug', name: 'Ceramic Mug', priceCents: 1250 },
-  { id: 'notebook', name: 'Dotted Notebook', priceCents: 799 },
+  { id: 'mug', name: 'Ceramic Mug', priceCents: 1250, icon: '☕' },
+  { id: 'notebook', name: 'Dotted Notebook', priceCents: 799, icon: '📓' },
 ];
 const MIN_QTY = 1;
 const MAX_QTY = 99;
@@ -46,6 +46,21 @@ function addItem(id) {
 function removeItem(id) {
   if (state.orderPlaced) return;
   state.cart.delete(id);
+  render();
+}
+
+// Product-card stepper: + caps at MAX_QTY, − at 1 removes the item (card returns to ADD).
+function increaseItem(id) {
+  if (state.orderPlaced || !state.cart.has(id)) return;
+  state.cart.set(id, Math.min(state.cart.get(id) + 1, MAX_QTY));
+  render();
+}
+
+function decreaseItem(id) {
+  if (state.orderPlaced || !state.cart.has(id)) return;
+  const next = state.cart.get(id) - 1;
+  if (next < MIN_QTY) state.cart.delete(id);
+  else state.cart.set(id, next);
   render();
 }
 
@@ -147,20 +162,74 @@ function startNewOrder() {
 function renderProducts() {
   const list = $('products');
   list.innerHTML = '';
+  // Cards are built once and updated in place by updateProductCards(), so keyboard focus
+  // on the stepper buttons is not lost when the quantity changes.
   for (const p of PRODUCTS) {
     const li = document.createElement('li');
+    li.className = 'product';
     li.dataset.testid = 'product-' + p.id;
-    li.innerHTML = `<span><span class="name"></span> — <span class="price"></span></span>`;
-    li.querySelector('.name').textContent = p.name;
-    li.querySelector('.price').textContent = formatMoney(p.priceCents);
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = 'Add to cart';
-    btn.setAttribute('aria-label', `Add ${p.name} to cart`);
-    btn.dataset.testid = 'add-' + p.id;
-    btn.addEventListener('click', () => addItem(p.id));
-    li.appendChild(btn);
+    li.innerHTML = `
+      <div class="product-icon" aria-hidden="true"></div>
+      <div class="product-name"></div>
+      <div class="product-foot">
+        <span class="product-price"></span>
+        <span class="product-action">
+          <button type="button" class="btn-add">ADD</button>
+          <span class="stepper" role="group" hidden>
+            <button type="button" class="dec">−</button>
+            <span class="qty" aria-live="polite"></span>
+            <button type="button" class="inc">+</button>
+          </span>
+        </span>
+      </div>
+      <p class="max-msg" role="status" hidden>Max 99 per item</p>`;
+    li.querySelector('.product-icon').textContent = p.icon;
+    li.querySelector('.product-name').textContent = p.name;
+    li.querySelector('.product-price').textContent = formatMoney(p.priceCents);
+
+    const add = li.querySelector('.btn-add');
+    add.setAttribute('aria-label', `Add ${p.name} to cart`);
+    add.dataset.testid = 'add-' + p.id;
+    add.addEventListener('click', () => {
+      addItem(p.id);
+      li.querySelector('.inc').focus();
+    });
+
+    const stepper = li.querySelector('.stepper');
+    stepper.setAttribute('aria-label', `${p.name} in cart`);
+    stepper.dataset.testid = 'stepper-' + p.id;
+    li.querySelector('.qty').dataset.testid = 'stepper-qty-' + p.id;
+
+    const dec = li.querySelector('.dec');
+    dec.setAttribute('aria-label', `Decrease quantity of ${p.name}`);
+    dec.dataset.testid = 'dec-' + p.id;
+    dec.addEventListener('click', () => {
+      decreaseItem(p.id);
+      if (!state.cart.has(p.id)) add.focus();
+    });
+
+    const inc = li.querySelector('.inc');
+    inc.setAttribute('aria-label', `Increase quantity of ${p.name}`);
+    inc.dataset.testid = 'inc-' + p.id;
+    inc.addEventListener('click', () => increaseItem(p.id));
+
+    li.querySelector('.max-msg').dataset.testid = 'max-msg-' + p.id;
     list.appendChild(li);
+  }
+}
+
+function updateProductCards() {
+  for (const p of PRODUCTS) {
+    const li = document.querySelector(`[data-testid="product-${p.id}"]`);
+    const qty = state.cart.get(p.id) || 0;
+    const inCart = qty > 0;
+    li.querySelector('.btn-add').hidden = inCart;
+    li.querySelector('.btn-add').disabled = state.orderPlaced;
+    li.querySelector('.stepper').hidden = !inCart;
+    li.querySelector('.qty').textContent = String(qty);
+    li.querySelector('.dec').disabled = state.orderPlaced;
+    li.querySelector('.inc').disabled = state.orderPlaced || qty >= MAX_QTY;
+    li.querySelector('.max-msg').hidden = qty < MAX_QTY;
   }
 }
 
@@ -174,9 +243,10 @@ function render() {
 
     const nameTd = document.createElement('td');
     nameTd.textContent = p.name;
-
-    const priceTd = document.createElement('td');
-    priceTd.textContent = formatMoney(p.priceCents);
+    const priceSpan = document.createElement('span');
+    priceSpan.className = 'item-price';
+    priceSpan.textContent = formatMoney(p.priceCents) + ' each';
+    nameTd.appendChild(priceSpan);
 
     const qtyTd = document.createElement('td');
     const qtyInput = document.createElement('input');
@@ -192,20 +262,24 @@ function render() {
     qtyTd.appendChild(qtyInput);
 
     const lineTd = document.createElement('td');
-    lineTd.dataset.testid = 'line-total-' + id;
-    lineTd.textContent = formatMoney(lineTotalCents(id));
+    lineTd.className = 'num';
+    const lineSpan = document.createElement('span');
+    lineSpan.dataset.testid = 'line-total-' + id;
+    lineSpan.textContent = formatMoney(lineTotalCents(id));
+    lineTd.appendChild(lineSpan);
 
-    const removeTd = document.createElement('td');
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
+    removeBtn.className = 'link';
     removeBtn.textContent = 'Remove';
     removeBtn.disabled = state.orderPlaced;
     removeBtn.setAttribute('aria-label', `Remove ${p.name}`);
     removeBtn.dataset.testid = 'remove-' + id;
     removeBtn.addEventListener('click', () => removeItem(id));
-    removeTd.appendChild(removeBtn);
+    lineTd.appendChild(document.createElement('br'));
+    lineTd.appendChild(removeBtn);
 
-    tr.append(nameTd, priceTd, qtyTd, lineTd, removeTd);
+    tr.append(nameTd, qtyTd, lineTd);
     body.appendChild(tr);
   }
 
@@ -214,7 +288,7 @@ function render() {
   $('cart-table').hidden = empty;
   $('order-total').textContent = formatMoney(orderTotalCents());
 
-  document.querySelectorAll('[data-testid^="add-"]').forEach((b) => { b.disabled = state.orderPlaced; });
+  updateProductCards();
   $('customer-name').disabled = state.orderPlaced;
 }
 
