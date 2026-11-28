@@ -233,10 +233,10 @@ function updateProductCards() {
   }
 }
 
-function render() {
-  const body = $('cart-body');
-  body.innerHTML = '';
-  for (const [id, qty] of state.cart) {
+// DEF-01 fix: bill rows are created once per item and then updated in place. Rebuilding every
+// row on each render replaced the Remove button under the pointer when a quantity edit was
+// committed by the same click (blur -> change -> render), so that first click was lost.
+function createBillRow(id) {
     const p = productById(id);
     const tr = document.createElement('tr');
     tr.dataset.testid = 'cart-row-' + id;
@@ -254,8 +254,6 @@ function render() {
     qtyInput.min = String(MIN_QTY);
     qtyInput.max = String(MAX_QTY);
     qtyInput.step = '1';
-    qtyInput.value = String(qty);
-    qtyInput.disabled = state.orderPlaced;
     qtyInput.setAttribute('aria-label', `Quantity of ${p.name}`);
     qtyInput.dataset.testid = 'qty-' + id;
     qtyInput.addEventListener('change', (e) => setQuantity(id, e.target.value));
@@ -265,14 +263,12 @@ function render() {
     lineTd.className = 'num';
     const lineSpan = document.createElement('span');
     lineSpan.dataset.testid = 'line-total-' + id;
-    lineSpan.textContent = formatMoney(lineTotalCents(id));
     lineTd.appendChild(lineSpan);
 
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
     removeBtn.className = 'link';
     removeBtn.textContent = 'Remove';
-    removeBtn.disabled = state.orderPlaced;
     removeBtn.setAttribute('aria-label', `Remove ${p.name}`);
     removeBtn.dataset.testid = 'remove-' + id;
     removeBtn.addEventListener('click', () => removeItem(id));
@@ -280,7 +276,27 @@ function render() {
     lineTd.appendChild(removeBtn);
 
     tr.append(nameTd, qtyTd, lineTd);
-    body.appendChild(tr);
+    return tr;
+}
+
+function render() {
+  const body = $('cart-body');
+  // Drop rows for items no longer in the cart.
+  for (const tr of Array.from(body.children)) {
+    if (!state.cart.has(tr.dataset.testid.replace('cart-row-', ''))) tr.remove();
+  }
+  // Update existing rows in place; append rows for newly added items (keeps cart order).
+  for (const [id, qty] of state.cart) {
+    let tr = body.querySelector(`[data-testid="cart-row-${id}"]`);
+    if (!tr) {
+      tr = createBillRow(id);
+      body.appendChild(tr);
+    }
+    const qtyInput = tr.querySelector(`[data-testid="qty-${id}"]`);
+    qtyInput.value = String(qty); // also reverts an invalid entry such as 2.5
+    qtyInput.disabled = state.orderPlaced;
+    tr.querySelector(`[data-testid="line-total-${id}"]`).textContent = formatMoney(lineTotalCents(id));
+    tr.querySelector(`[data-testid="remove-${id}"]`).disabled = state.orderPlaced;
   }
 
   const empty = state.cart.size === 0;
