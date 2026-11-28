@@ -27,10 +27,10 @@ manual exploratory testing of an empty cart and a rapid double-click, as the bri
 | # | Risk | Why it matters | Likelihood | Impact | Covered by |
 |---|---|---|---|---|---|
 | 1 | **Wrong totals** (line or order total, rounding) | Customer is charged the wrong amount; trust and legal risk | Medium (float maths, quantity changes from several controls) | High | TC-01, TC-03, TC-07, TC-08 |
-| 2 | **Duplicate orders** (double-click, re-submit while processing) | Double charge, double shipment, refunds | High (impatient users, slow networks) | High | TC-05, MT double-click |
-| 3 | **Lost input** after a validation error | Customer re-types or gives up | Medium | Medium–High | TC-02, TC-04 |
-| 4 | **Unclear validation** (no message, wrong message, focus not moved) | Customer doesn't know why checkout failed | Medium | Medium | TC-02, TC-04, MT empty cart |
-| 5 | **Quantity edge cases** (0, negative, >99, decimals, − at 1) | Odd cart state or wrong totals | Medium | Medium | TC-07, TC-08, usability notes |
+| 2 | **Duplicate orders** (double-click, re-submit while processing) | Double charge, double shipment, refunds | High (impatient users, slow networks) | High | TC-05, MT-02 |
+| 3 | **Lost input** after a validation error | Customer re-types or gives up | Medium | Medium–High | TC-02, TC-04, MT-04 |
+| 4 | **Unclear validation** (no message, wrong message, focus not moved) | Customer doesn't know why checkout failed | Medium | Medium | TC-02, TC-04, MT-01, MT-03 |
+| 5 | **Quantity edge cases** (0, negative, >99, decimals, − at 1) | Odd cart state or wrong totals | Medium | Medium | TC-07, TC-08, MT-05 |
 | 6 | **Mobile layout** (horizontal scroll, controls off-screen) | Most quick-commerce traffic is mobile | Medium | Medium | TC-09, mobile project |
 
 ## 3. Automated test cases
@@ -67,16 +67,16 @@ time is moved forward explicitly with `page.clock.runFor()`.
 | Change quantities; line totals and order total update | TC-03, TC-07, TC-08 |
 | One required field (name) | TC-02 |
 | Confirmation with a reference on success | TC-01 |
-| Block checkout when the cart is empty | TC-04, MT empty cart |
+| Block checkout when the cart is empty | TC-04, MT-01 |
 | Block checkout when the required field is blank | TC-02 |
 | Clear validation message; keep entered data | TC-02, TC-04 |
-| Clicking Place Order twice must not produce two confirmations | TC-05, MT double-click |
+| Clicking Place Order twice must not produce two confirmations | TC-05, MT-02 |
 | Automated check: successful checkout → confirmation | TC-01 |
 | Automated check: missing field blocks checkout | TC-02 |
 | Automated check: quantity change → exact total | TC-03 (also TC-07) |
 | Each check starts from a clean state | `beforeEach` in every test |
 | Assert on what the customer sees, not fixed waits | All tests (paused fake clock, web-first `expect`) |
-| Manually test empty cart and rapid double-click | Section 7 |
+| Manually test empty cart and rapid double-click | MT-01, MT-02 (section 7) |
 
 ## 5. Test validity check
 
@@ -111,17 +111,41 @@ catches a real duplicate-order bug and is not passing by accident.
 
 ## 7. Manual test results
 
-[PASTE MY MT RESULTS]
+Run by hand in Chrome on 29 Nov 2026, against `index.html` served locally. Screenshots are in
+`docs/evidence/manual/`.
+
+| ID | Scenario | Steps | Expected | Actual | Result | Evidence |
+|---|---|---|---|---|---|---|
+| MT-01 | Empty cart | Leave the cart empty, type a name, click Place Order | Checkout blocked, clear message, name kept, no order | Empty-cart error shown, name kept, no order placed | **PASS** | MT-01.png |
+| MT-02 | Rapid double-click | Add items, type a name, double-click Place Order | Exactly one confirmation; button locked | One confirmation (`ORD-DB84586D`, `$15.98`), button disabled, `window.__ordersPlaced` = 1 | **PASS** | MT-02.png |
+| MT-03 | Spaces-only name | Add an item, type only spaces in Full name, click Place Order | Treated as blank; clear message | "Please enter your full name." shown, field has a red border, no order | **PASS** | MT-03.png |
+| MT-04 | Edit qty, then Remove another item | Change Mug quantity in the bill **without** pressing Tab, then click Remove on Notebook | Notebook removed in **one** click | Notebook removed in **1** click | **PASS** | — |
+| MT-05 | Quantity edge cases (bill box) | Type 150, 2.5, 0 and -1 in turn | No invalid quantity accepted; totals stay correct | 150 → 99, total `$791.01` (99 × $7.99); "Max 99 per item" shown on the product card, not near the bill box. 2.5 → reverted to 1 (the previous quantity), no message. 0 → item removed, card back to ADD. -1 → item removed, card back to ADD. | **PASS** with usability notes (section 9) | MT-05-150.png, MT-05-2.5.png |
+| MT-06 | Reload after confirmation | Place an order, then press F5 | Fresh page; the order is not shown or placed again | Page reloaded to an empty cart, `$0.00`, no confirmation, name cleared; no order shown again | **PASS** | — |
 
 ## 8. Defects
 
-[PASTE MT-04 RESULT, or "No defects found" + what was tried]
+**No defects found.**
+
+What was tried:
+- **Manual:** MT-01 (empty cart), MT-02 (rapid double-click), MT-03 (spaces-only name),
+  MT-04 (edit a quantity, then Remove without leaving the box), MT-05 (quantities 150, 2.5, 0
+  and -1) and MT-06 (F5 after confirmation). All passed.
+- **Automated:** TC-01 to TC-09 on Chromium, WebKit and Pixel 7. All passed (25 passed,
+  2 skipped by design).
+- **MT-04 background:** this was suspected because the bill rebuilds its rows when a quantity
+  changes, which could swallow the first Remove click. It could not be reproduced (Remove
+  worked in 1 click), so it is **not** reported as a defect.
+
+MT-05 found usability issues but no wrong totals or wrong cart state. These are recorded
+below as suggestions, not defects.
 
 ## 9. Usability notes (not defects)
 
-Observed in Chromium by typing into the bill's quantity box and pressing Tab:
+Observed in Chrome (MT-05) by typing into the bill's quantity box:
 
 | Input | Result | Note |
 |---|---|---|
-| `150` | Clamped to **99**; total `$1237.50`. "Max 99 per item" appears on the **product card** but there is no message next to the bill box that was edited. | The customer may not notice their 150 became 99. Suggest an inline message by the bill box. |
-| `2.5` | **Silently reverts** to the previous whole number (2); total unchanged; no message. | The customer gets no feedback that decimals aren't allowed. Suggest "Whole numbers only". |
+| `150` | Clamped to **99**; the total is correct (for example `$791.01` for 99 Notebooks). "Max 99 per item" appears on the **product card**, but there is no message next to the bill box that was edited. | The customer may not notice their 150 became 99. Suggest an inline message by the bill box. |
+| `2.5` | **Silently reverts to the previous quantity.** It is not rounded: with a previous quantity of 1 it went back to 1. The total is unchanged and no message is shown. | The customer gets no feedback that decimals aren't allowed. Suggest "Whole numbers only". |
+| `0` / `-1` | The item is removed from the cart straight away and its card goes back to ADD. | This matches − at 1, but there is no confirmation or undo. Acceptable for this scope; worth noting for a real store. |
