@@ -53,6 +53,7 @@ File: `tests/checkout.spec.js`.
 | TC-07 | + and − buttons update line and order totals exactly | Mug ×3 gives line and total `$37.50`. Adding Notebook ×2 gives notebook line `$15.98` and total `$53.48`. Mug − gives mug line `$25.00` and total `$40.98`. Pressing Notebook − twice removes its bill row, brings back its ADD button, and leaves total `$25.00`. |
 | TC-08 | + stops at 99 and shows "Max 99 per item" | Typing 98 means the message is hidden. Pressing + gives 99, the message "Max 99 per item" appears, + is disabled, and the total is `$1237.50`. Pressing − gives 98 and hides the message. |
 | TC-09 | Layout fits a 375px phone without horizontal scroll | Mobile project only, at a 375×812 viewport with both items and a name: `scrollWidth − clientWidth ≤ 0`. Saves screenshot 05. |
+| TC-10 | Editing a quantity then clicking Remove removes the item in one click | Automates MT-04. Add Mug and Notebook, type 3 in the Mug bill box (no Tab), then click "Remove Dotted Notebook" **once**. The Notebook row is gone, the Notebook card shows ADD, the Mug quantity is 3, and the Mug line and order total are both `$37.50`. Found DEF-01. |
 
 Tests check what the customer sees. The one internal value used is `window.__ordersPlaced`,
 which proves "exactly one order" in a way the screen alone cannot. There are no fixed waits:
@@ -62,7 +63,7 @@ time is moved forward explicitly with `page.clock.runFor()`.
 
 | Brief requirement | Test IDs |
 |---|---|
-| Two products with fixed prices; add and remove items | TC-01, TC-06, TC-07 |
+| Two products with fixed prices; add and remove items | TC-01, TC-06, TC-07, TC-10 |
 | Change quantities; line totals and order total update | TC-03, TC-07, TC-08 |
 | One required field (name) | TC-02 |
 | Confirmation with a reference on success | TC-01 |
@@ -118,28 +119,56 @@ Run by hand in Chrome on 29 Nov 2026, against `index.html` served locally. Scree
 | ID | Scenario | Steps | Expected | Actual | Result | Evidence |
 |---|---|---|---|---|---|---|
 | MT-01 | Empty cart | Leave the cart empty, type a name, click Place Order | Checkout blocked, clear message, name kept, no order | Empty-cart error shown, name kept, no order placed | **PASS** | MT-01.png |
-| MT-02 | Rapid double-click | Add items, type a name, double-click Place Order | Exactly one confirmation; button locked | One confirmation (`ORD-DB84586D`, `$15.98`), button disabled, `window.__ordersPlaced` = 1 | **PASS** | MT-02.png |
+| MT-02 | Rapid double-click | Add items, type a name, double-click Place Order | Exactly one confirmation; button locked | One confirmation (`ORD-2E292C55`, Ceramic Mug ×2, `$25.00`), button disabled, `window.__ordersPlaced` = 1 | **PASS** | MT-02.png |
 | MT-03 | Spaces-only name | Add an item, type only spaces in Full name, click Place Order | Treated as blank; clear message | "Please enter your full name." shown, field has a red border, no order | **PASS** | MT-03.png |
-| MT-04 | Edit qty, then Remove another item | Change Mug quantity in the bill **without** pressing Tab, then click Remove on Notebook | Notebook removed in **one** click | Notebook removed in **1** click | **PASS** | — |
+| MT-04 | Edit qty, then Remove another item | Change Mug quantity in the bill **without** pressing Tab, then click Remove on Notebook | Notebook removed in **one** click | **First run:** removed in 1 click (PASS). The quantity edit was most likely committed before the click, for example by Tab or a click elsewhere. **Re-check** after TC-10 failed (Mug qty 3, then Remove on Notebook straight away): Notebook was **not** removed on the first click and needed a second click. | **FAIL** on re-check → DEF-01 | [DEF-01-before.png](evidence/DEF-01-before.png) |
 | MT-05 | Quantity edge cases (bill box) | Type 150, 2.5, 0 and -1 in turn | No invalid quantity accepted; totals stay correct | 150 → 99, total `$791.01` (99 × $7.99); "Max 99 per item" shown on the product card, not near the bill box. 2.5 → reverted to 1 (the previous quantity), no message. 0 → item removed, card back to ADD. -1 → item removed, card back to ADD. | **PASS** with usability notes (section 9) | MT-05-150.png, MT-05-150-typed.png, MT-05-2.5.png, MT-05-2.5-typed.png, MT-05-0.png, MT-05-0-typed.png |
 | MT-06 | Reload after confirmation | Place an order, then press F5 | Fresh page; the order is not shown or placed again | Page reloaded to an empty cart, `$0.00`, no confirmation, name cleared; no order shown again | **PASS** | — |
 
 ## 8. Defects
 
-**No defects found.**
+### DEF-01: Remove needs a second click right after editing another item's quantity
 
-What was tried:
-- **Manual:** MT-01 (empty cart), MT-02 (rapid double-click), MT-03 (spaces-only name),
-  MT-04 (edit a quantity, then Remove without leaving the box), MT-05 (quantities 150, 2.5, 0
-  and -1) and MT-06 (F5 after confirmation). All passed.
-- **Automated:** TC-01 to TC-09 on Chromium, WebKit and Pixel 7. All passed (25 passed,
-  2 skipped by design).
-- **MT-04 background:** this was suspected because the bill rebuilds its rows when a quantity
-  changes, which could swallow the first Remove click. It could not be reproduced (Remove
-  worked in 1 click), so it is **not** reported as a defect.
+| Field | Detail |
+|---|---|
+| **Status** | Open |
+| **Severity** | Low |
+| **Found by** | TC-10 (automated): failed 9 of 9 runs, 3 each on Chromium, WebKit and Pixel 7. Confirmed manually by re-running MT-04 in Chrome. |
+| **Build** | `app.js` as of commit `da36106` |
 
-MT-05 found usability issues but no wrong totals or wrong cart state. These are recorded
-below as suggestions, not defects.
+**Steps to reproduce**
+1. Open the page with an empty cart.
+2. Click **ADD** on Ceramic Mug, then **ADD** on Dotted Notebook.
+3. In **Bill details**, click the Ceramic Mug quantity box and change it to `3`. Do not press
+   Tab or click anywhere else.
+4. Click **Remove** on the Dotted Notebook row once.
+
+**Expected:** the Notebook is removed by that one click. The bill shows only Ceramic Mug ×3,
+and the order total is `$37.50`.
+
+**Actual:**
+- The first click only commits the Mug quantity: Mug becomes 3 and the total becomes `$45.49`.
+- The Notebook row stays in the bill. A **second** click on Remove is needed to remove it.
+- Reproduced the same way in every run on all three browser setups.
+
+**Root cause:** `render()` empties the bill (`cart-body.innerHTML = ''`) and rebuilds every
+row whenever the cart changes. When Remove is pressed, the quantity box loses focus first and
+fires its `change` event. That re-renders the bill, so the Remove button under the pointer is
+replaced by a new element mid-click. The browser therefore doesn't deliver the `click` to a
+Remove handler, and the first click is lost.
+
+**Impact:** low. No wrong total and no wrong order. The customer has to click twice and may
+think Remove is broken. It only happens right after editing a quantity in the bill without
+leaving the box first.
+
+**Evidence**
+- [DEF-01-before.txt](evidence/DEF-01-before.txt): the failing TC-10 run, 9 failed.
+- [DEF-01-before.png](evidence/DEF-01-before.png): the page after one click, with Notebook
+  still in the bill, Mug qty 3, total `$45.49`.
+
+**What else was tried:** MT-01 to MT-06 by hand and TC-01 to TC-10 automated. MT-05 found
+usability issues but no wrong totals or wrong cart state. These are in section 9 as
+suggestions, not defects.
 
 ## 9. Usability notes (not defects)
 
