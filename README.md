@@ -5,8 +5,11 @@ QuickCart is a frontend-only checkout built to demonstrate SDET skills: risk-bas
 A single-page checkout for a fictional store, **QuickCart**, plus an automated Playwright
 browser test suite and a written test plan.
 
-**9 test scenarios → 25 passing runs across Chromium, WebKit and Pixel 7 (mobile emulation);
+**10 test scenarios → 28 passing runs across Chromium, WebKit and Pixel 7 (mobile emulation);
 TC-09 is mobile-only, so 2 skipped.**
+
+**Defects: 1 defect found by automation, confirmed manually, fixed and regression-tested
+(DEF-01, see [docs/TEST_PLAN.md §8](docs/TEST_PLAN.md)).**
 
 ## Requirement coverage
 
@@ -15,7 +18,7 @@ Brief wording is quoted exactly. TC = automated Playwright test, MT = manual tes
 
 | Brief requirement | Tests | Evidence |
 |---|---|---|
-| "Let a customer add or remove items" | TC-01, TC-06, TC-07 | [01-initial-page.png](docs/evidence/01-initial-page.png), [test-run-output.txt](docs/test-run-output.txt) |
+| "Let a customer add or remove items" | TC-01, TC-06, TC-07, TC-10, MT-04 | [01-initial-page.png](docs/evidence/01-initial-page.png), [test-run-output.txt](docs/test-run-output.txt) |
 | "change quantities, and see the line totals and order total update" | TC-03, TC-07, TC-08, MT-05 | [05-mobile-375px.png](docs/evidence/05-mobile-375px.png), [test-run-output.txt](docs/test-run-output.txt) |
 | "Add one required field, such as a name" | TC-02, MT-03 | [03-name-error.png](docs/evidence/03-name-error.png) |
 | "show an order confirmation with a reference on success" | TC-01 | [04-confirmation.png](docs/evidence/04-confirmation.png) |
@@ -27,9 +30,9 @@ Brief wording is quoted exactly. TC = automated Playwright test, MT = manual tes
 | "a missing field blocks checkout" | TC-02 | [03-name-error.png](docs/evidence/03-name-error.png) |
 | "a quantity change updates the exact total" | TC-03 | [test-run-output.txt](docs/test-run-output.txt) |
 | "Start each check from a clean state" | `beforeEach` in every test | [tests/checkout.spec.js](tests/checkout.spec.js) |
-| "Prefer assertions on what the customer sees over fixed waits or clicks without checks" | TC-01 … TC-09 | [tests/checkout.spec.js](tests/checkout.spec.js) |
-| "Manually test an empty cart and a rapid double-click. Record what happened." | MT-01, MT-02 | [TEST_PLAN.md §7](docs/TEST_PLAN.md) |
-| "If you find a defect, include steps, expected vs. actual results, and evidence" | MT-01 … MT-06 (no defects found) | [TEST_PLAN.md §8](docs/TEST_PLAN.md) |
+| "Prefer assertions on what the customer sees over fixed waits or clicks without checks" | TC-01 … TC-10 | [tests/checkout.spec.js](tests/checkout.spec.js) |
+| "Manually test an empty cart and a rapid double-click. Record what happened." | MT-01, MT-02 | [MT-01.png](docs/evidence/manual/MT-01.png), [MT-02.png](docs/evidence/manual/MT-02.png) |
+| "If you find a defect, include steps, expected vs. actual results, and evidence" | DEF-01 (found by TC-10, confirmed by MT-04) | [TEST_PLAN.md §8](docs/TEST_PLAN.md), [DEF-01-before.txt](docs/evidence/DEF-01-before.txt), [DEF-01-before.png](docs/evidence/DEF-01-before.png), [DEF-01-after.txt](docs/evidence/DEF-01-after.txt) |
 
 ## Testing approach
 
@@ -49,6 +52,11 @@ Brief wording is quoted exactly. TC = automated Playwright test, MT = manual tes
 - **Manual exploratory tests:** MT-01 to MT-06 cover an empty cart, a double-click, a blank
   name, editing a quantity then removing an item, quantity edge cases, and reloading after
   confirmation.
+- **Defect lifecycle (DEF-01):** TC-10 failed 9 of 9 runs and was committed while still
+  failing. A manual re-check confirmed it. DEF-01 was reported with root cause, fixed in
+  `153eada`, and verified: TC-10 passed 15 of 15 and the full suite passed.
+
+## What it does
 
 - Plain HTML/CSS/JavaScript: no framework, backend, database or payments.
 - Two synthetic products with fixed prices: Ceramic Mug $12.50 and Dotted Notebook $7.99.
@@ -68,10 +76,12 @@ index.html              checkout page
 app.js                  cart, totals, validation, order guard
 style.css               QuickCart styling (works at 375px)
 playwright.config.js    browser projects, local web server
-tests/checkout.spec.js  automated tests TC-01 … TC-09
+tests/checkout.spec.js  automated tests TC-01 … TC-10
 docs/TEST_PLAN.md       risks, test cases, traceability, manual results, defects
+docs/EVIDENCE.md        index of every evidence file
 docs/test-run-output.txt raw output of the run reported below
-docs/evidence/          screenshots saved by the tests
+docs/evidence/          screenshots saved by the tests, DEF-01 before/after
+docs/evidence/manual/   screenshots from the manual tests
 ```
 
 ## Requirements
@@ -132,8 +142,8 @@ npx http-server . -p 4173
 
 ## Results (actual run)
 
-Command `npm test`, run on 2026-11-29 01:35 IST, after the style-only polish, on Windows 11 with Node v22.23.1 and
-Playwright 1.65.1. Raw output is in [docs/test-run-output.txt](docs/test-run-output.txt).
+Command `npm test`, run on 2026-11-29 01:54 IST after the DEF-01 fix (`153eada`), on
+Windows 11 with Node v22.23.1 and Playwright 1.65.1. Raw output is in [docs/test-run-output.txt](docs/test-run-output.txt).
 
 | Test | Chromium | WebKit | Mobile (Pixel 7) |
 |---|---|---|---|
@@ -146,8 +156,11 @@ Playwright 1.65.1. Raw output is in [docs/test-run-output.txt](docs/test-run-out
 | TC-07 + / − give exact line and order totals | ✅ | ✅ | ✅ |
 | TC-08 + stops at 99, "Max 99 per item" | ✅ | ✅ | ✅ |
 | TC-09 No horizontal scroll at 375px | skipped (mobile only) | skipped (mobile only) | ✅ |
+| TC-10 Edit qty, then Remove works in one click (DEF-01) | ✅ | ✅ | ✅ |
 
-**Total: 27 tests: 25 passed, 2 skipped (by design), 0 failed. Time 21.0 s with 3 workers.**
+**Total: 30 tests: 28 passed, 2 skipped (by design), 0 failed. Time 21.4 s with 3 workers.**
+TC-10 was also run with `--repeat-each=5` and passed 15 of 15
+([DEF-01-after.txt](docs/evidence/DEF-01-after.txt)).
 
 Evidence screenshots (written by the tests):
 
@@ -157,9 +170,28 @@ Evidence screenshots (written by the tests):
 | [02-empty-cart-error.png](docs/evidence/02-empty-cart-error.png) | Empty-cart message, typed name kept |
 | [03-name-error.png](docs/evidence/03-name-error.png) | Blank-name message, cart kept |
 | [04-confirmation.png](docs/evidence/04-confirmation.png) | Confirmation with reference, name and amount |
+| [DEF-01-before.png](docs/evidence/DEF-01-before.png) | Before the fix: one Remove click on Notebook did nothing (Mug qty 3, total $45.49) |
 | [05-mobile-375px.png](docs/evidence/05-mobile-375px.png) | Layout at 375px |
 
-The test plan, manual test results and defects are in [docs/TEST_PLAN.md](docs/TEST_PLAN.md).
+## Manual test evidence
+
+These were captured in Chrome on 29 Nov 2026, before the style-only polish, so they show the
+earlier yellow header.
+
+| File | Test | Shows |
+|---|---|---|
+| [MT-01.png](docs/evidence/manual/MT-01.png) | MT-01 | Empty cart + name: "Your cart is empty…" error, name kept, total $0.00, no order |
+| [MT-02.png](docs/evidence/manual/MT-02.png) | MT-02 | After a rapid double-click: one confirmation `ORD-2E292C55`, Ceramic Mug ×2, $25.00, Place Order disabled, console `window.__ordersPlaced` → 1 |
+| [MT-03.png](docs/evidence/manual/MT-03.png) | MT-03 | Spaces-only name: "Please enter your full name.", red border on the field |
+| [MT-05-150-typed.png](docs/evidence/manual/MT-05-150-typed.png) | MT-05 | 150 typed in the Notebook bill box, before leaving it |
+| [MT-05-150.png](docs/evidence/manual/MT-05-150.png) | MT-05 | After: clamped to 99, total $791.01, "Max 99 per item" on the product card only |
+| [MT-05-2.5-typed.png](docs/evidence/manual/MT-05-2.5-typed.png) | MT-05 | 2.5 typed in the bill box, before leaving it |
+| [MT-05-2.5.png](docs/evidence/manual/MT-05-2.5.png) | MT-05 | After: reverted to the previous quantity (1), no message |
+| [MT-05-0-typed.png](docs/evidence/manual/MT-05-0-typed.png) | MT-05 | 0 typed in the Notebook bill box, before leaving it |
+| [MT-05-0.png](docs/evidence/manual/MT-05-0.png) | MT-05 | After: item removed, cart empty, Notebook card back to ADD |
+
+All evidence files are listed in [docs/EVIDENCE.md](docs/EVIDENCE.md). The test plan, manual
+test results and defects are in [docs/TEST_PLAN.md](docs/TEST_PLAN.md).
 
 ## Known limitations
 

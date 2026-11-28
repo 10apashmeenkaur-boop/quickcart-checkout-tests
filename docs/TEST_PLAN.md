@@ -121,17 +121,19 @@ Run by hand in Chrome on 29 Nov 2026, against `index.html` served locally. Scree
 | MT-01 | Empty cart | Leave the cart empty, type a name, click Place Order | Checkout blocked, clear message, name kept, no order | Empty-cart error shown, name kept, no order placed | **PASS** | MT-01.png |
 | MT-02 | Rapid double-click | Add items, type a name, double-click Place Order | Exactly one confirmation; button locked | One confirmation (`ORD-2E292C55`, Ceramic Mug ×2, `$25.00`), button disabled, `window.__ordersPlaced` = 1 | **PASS** | MT-02.png |
 | MT-03 | Spaces-only name | Add an item, type only spaces in Full name, click Place Order | Treated as blank; clear message | "Please enter your full name." shown, field has a red border, no order | **PASS** | MT-03.png |
-| MT-04 | Edit qty, then Remove another item | Change Mug quantity in the bill **without** pressing Tab, then click Remove on Notebook | Notebook removed in **one** click | **First run:** removed in 1 click (PASS). The quantity edit was most likely committed before the click, for example by Tab or a click elsewhere. **Re-check** after TC-10 failed (Mug qty 3, then Remove on Notebook straight away): Notebook was **not** removed on the first click and needed a second click. | **FAIL** on re-check → DEF-01 | [DEF-01-before.png](evidence/DEF-01-before.png) |
+| MT-04 | Edit qty, then Remove another item | Change Mug quantity in the bill **without** pressing Tab, then click Remove on Notebook | Notebook removed in **one** click | **First run:** removed in 1 click (PASS). The quantity edit was most likely committed before the click, for example by Tab or a click elsewhere. **Re-check** after TC-10 failed (Mug qty 3, then Remove on Notebook straight away): Notebook was **not** removed on the first click and needed a second click. | **FAIL** on re-check → DEF-01 (fixed in `153eada`) | [DEF-01-before.png](evidence/DEF-01-before.png) |
 | MT-05 | Quantity edge cases (bill box) | Type 150, 2.5, 0 and -1 in turn | No invalid quantity accepted; totals stay correct | 150 → 99, total `$791.01` (99 × $7.99); "Max 99 per item" shown on the product card, not near the bill box. 2.5 → reverted to 1 (the previous quantity), no message. 0 → item removed, card back to ADD. -1 → item removed, card back to ADD. | **PASS** with usability notes (section 9) | MT-05-150.png, MT-05-150-typed.png, MT-05-2.5.png, MT-05-2.5-typed.png, MT-05-0.png, MT-05-0-typed.png |
 | MT-06 | Reload after confirmation | Place an order, then press F5 | Fresh page; the order is not shown or placed again | Page reloaded to an empty cart, `$0.00`, no confirmation, name cleared; no order shown again | **PASS** | — |
 
 ## 8. Defects
 
+**Summary: 1 defect found by automation, confirmed manually, fixed and regression-tested.**
+
 ### DEF-01: Remove needs a second click right after editing another item's quantity
 
 | Field | Detail |
 |---|---|
-| **Status** | Open |
+| **Status** | **Fixed in `153eada`, verified by TC-10** |
 | **Severity** | Low |
 | **Found by** | TC-10 (automated): failed 9 of 9 runs, 3 each on Chromium, WebKit and Pixel 7. Confirmed manually by re-running MT-04 in Chrome. |
 | **Build** | `app.js` as of commit `da36106` |
@@ -165,6 +167,14 @@ leaving the box first.
 - [DEF-01-before.txt](evidence/DEF-01-before.txt): the failing TC-10 run, 9 failed.
 - [DEF-01-before.png](evidence/DEF-01-before.png): the page after one click, with Notebook
   still in the bill, Mug qty 3, total `$45.49`.
+- [DEF-01-after.txt](evidence/DEF-01-after.txt): after the fix, TC-10 passed 15 of 15
+  (`--repeat-each=5` on Chromium, WebKit and Pixel 7), and the full suite had 28 passed,
+  2 skipped, 0 failed.
+
+**Fix (`153eada`):** `render()` now creates each bill row once and updates its quantity, line
+total and disabled state in place. A row is removed only when its item leaves the cart. The
+Remove button under the pointer is therefore no longer replaced mid-click. Test ids,
+accessible names and behaviour are unchanged, and the other nine tests still pass.
 
 **What else was tried:** MT-01 to MT-06 by hand and TC-01 to TC-10 automated. MT-05 found
 usability issues but no wrong totals or wrong cart state. These are in section 9 as
