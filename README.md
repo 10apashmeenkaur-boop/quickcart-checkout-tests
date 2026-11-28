@@ -1,7 +1,54 @@
+QuickCart is a frontend-only checkout built to demonstrate SDET skills: risk-based test planning, reliable Playwright automation, manual exploratory testing and evidence-driven results.
+
 # QuickCart Mini Checkout — Browser Test Suite
 
 A single-page checkout for a fictional store, **QuickCart**, plus an automated Playwright
 browser test suite and a written test plan.
+
+**9 test scenarios → 25 passing runs across Chromium, WebKit and Pixel 7 (mobile emulation);
+TC-09 is mobile-only, so 2 skipped.**
+
+## Requirement coverage
+
+Brief wording is quoted exactly. TC = automated Playwright test, MT = manual test
+(see [docs/TEST_PLAN.md](docs/TEST_PLAN.md)).
+
+| Brief requirement | Tests | Evidence |
+|---|---|---|
+| "Let a customer add or remove items" | TC-01, TC-06, TC-07 | [01-initial-page.png](docs/evidence/01-initial-page.png), [test-run-output.txt](docs/test-run-output.txt) |
+| "change quantities, and see the line totals and order total update" | TC-03, TC-07, TC-08, MT-05 | [05-mobile-375px.png](docs/evidence/05-mobile-375px.png), [test-run-output.txt](docs/test-run-output.txt) |
+| "Add one required field, such as a name" | TC-02, MT-03 | [03-name-error.png](docs/evidence/03-name-error.png) |
+| "show an order confirmation with a reference on success" | TC-01 | [04-confirmation.png](docs/evidence/04-confirmation.png) |
+| "Block checkout when the cart is empty" | TC-04, MT-01 | [02-empty-cart-error.png](docs/evidence/02-empty-cart-error.png) |
+| "or the required field is blank" | TC-02, MT-03 | [03-name-error.png](docs/evidence/03-name-error.png) |
+| "Show a clear validation message and preserve what the customer entered" | TC-02, TC-04 | [02-empty-cart-error.png](docs/evidence/02-empty-cart-error.png), [03-name-error.png](docs/evidence/03-name-error.png) |
+| "clicking Place Order twice must not produce two confirmations" | TC-05, MT-02 | [test-run-output.txt](docs/test-run-output.txt), [TEST_PLAN.md §5](docs/TEST_PLAN.md) |
+| "Verify a successful checkout produces a confirmation" | TC-01 | [04-confirmation.png](docs/evidence/04-confirmation.png) |
+| "a missing field blocks checkout" | TC-02 | [03-name-error.png](docs/evidence/03-name-error.png) |
+| "a quantity change updates the exact total" | TC-03 | [test-run-output.txt](docs/test-run-output.txt) |
+| "Start each check from a clean state" | `beforeEach` in every test | [tests/checkout.spec.js](tests/checkout.spec.js) |
+| "Prefer assertions on what the customer sees over fixed waits or clicks without checks" | TC-01 … TC-09 | [tests/checkout.spec.js](tests/checkout.spec.js) |
+| "Manually test an empty cart and a rapid double-click. Record what happened." | MT-01, MT-02 | [TEST_PLAN.md §7](docs/TEST_PLAN.md) |
+| "If you find a defect, include steps, expected vs. actual results, and evidence" | MT-01 … MT-06 (no defects found) | [TEST_PLAN.md §8](docs/TEST_PLAN.md) |
+
+## Testing approach
+
+- **Risk-based priorities:** tests follow a ranked risk table: wrong totals, duplicate orders,
+  lost input, unclear validation, quantity edge cases, then mobile layout.
+- **Customer-visible assertions:** tests check text, totals, focus, disabled state and messages.
+  The only internal value read is the `window.__ordersPlaced` order counter.
+- **Clean state per test:** each test gets a new browser context and first checks the empty
+  starting state.
+- **No fixed waits:** the page clock is faked and paused, and the 800 ms processing delay is
+  moved forward explicitly.
+- **Mutation check on TC-05:** with the double-order guard removed, TC-05 failed
+  (`Expected: 1, Received: 2`). With the guard restored, it passed.
+- **Two flakiness causes found and fixed:**
+  - The fake clock was not paused, so TC-01 and TC-05 failed intermittently on WebKit.
+  - WebKit TC-07 and TC-08 timed out at 6 parallel workers, fixed with 3 workers.
+- **Manual exploratory tests:** MT-01 to MT-06 cover an empty cart, a double-click, a blank
+  name, editing a quantity then removing an item, quantity edge cases, and reloading after
+  confirmation.
 
 - Plain HTML/CSS/JavaScript: no framework, backend, database or payments.
 - Two synthetic products with fixed prices: Ceramic Mug $12.50 and Dotted Notebook $7.99.
@@ -13,8 +60,6 @@ browser test suite and a written test plan.
   customer entered is kept.
 - **Double orders:** after a ~800 ms simulated "Processing…" step, double-clicking or
   re-submitting cannot create a second order. The guard flag is set before the delay.
-
-Video walkthrough: <LOOM LINK>
 
 ## Project layout
 

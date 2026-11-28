@@ -16,8 +16,7 @@
 - Real payments, a backend, saving data, accounts, tax, delivery fees and discounts. None of
   these exist in this app.
 - Firefox, because Windows blocked it on the test machine (see README, Known limitations).
-- Real phones, and a full accessibility audit. Accessible names and focus are checked only
-  where the tests use them.
+- Real phones. Mobile is covered by Pixel 7 emulation only.
 
 **Approach:** automated Playwright tests for the most important customer journeys, plus
 manual exploratory testing of an empty cart and a rapid double-click, as the brief asks.
@@ -122,7 +121,7 @@ Run by hand in Chrome on 29 Nov 2026, against `index.html` served locally. Scree
 | MT-02 | Rapid double-click | Add items, type a name, double-click Place Order | Exactly one confirmation; button locked | One confirmation (`ORD-DB84586D`, `$15.98`), button disabled, `window.__ordersPlaced` = 1 | **PASS** | MT-02.png |
 | MT-03 | Spaces-only name | Add an item, type only spaces in Full name, click Place Order | Treated as blank; clear message | "Please enter your full name." shown, field has a red border, no order | **PASS** | MT-03.png |
 | MT-04 | Edit qty, then Remove another item | Change Mug quantity in the bill **without** pressing Tab, then click Remove on Notebook | Notebook removed in **one** click | Notebook removed in **1** click | **PASS** | — |
-| MT-05 | Quantity edge cases (bill box) | Type 150, 2.5, 0 and -1 in turn | No invalid quantity accepted; totals stay correct | 150 → 99, total `$791.01` (99 × $7.99); "Max 99 per item" shown on the product card, not near the bill box. 2.5 → reverted to 1 (the previous quantity), no message. 0 → item removed, card back to ADD. -1 → item removed, card back to ADD. | **PASS** with usability notes (section 9) | MT-05-150.png, MT-05-2.5.png |
+| MT-05 | Quantity edge cases (bill box) | Type 150, 2.5, 0 and -1 in turn | No invalid quantity accepted; totals stay correct | 150 → 99, total `$791.01` (99 × $7.99); "Max 99 per item" shown on the product card, not near the bill box. 2.5 → reverted to 1 (the previous quantity), no message. 0 → item removed, card back to ADD. -1 → item removed, card back to ADD. | **PASS** with usability notes (section 9) | MT-05-150.png, MT-05-150-typed.png, MT-05-2.5.png, MT-05-2.5-typed.png, MT-05-0.png, MT-05-0-typed.png |
 | MT-06 | Reload after confirmation | Place an order, then press F5 | Fresh page; the order is not shown or placed again | Page reloaded to an empty cart, `$0.00`, no confirmation, name cleared; no order shown again | **PASS** | — |
 
 ## 8. Defects
