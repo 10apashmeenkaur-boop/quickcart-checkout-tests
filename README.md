@@ -87,7 +87,7 @@ npx http-server . -p 4173
 
 ## Results (actual run)
 
-Command `npm test`, run on 2026-11-29 00:30 IST on Windows 11 with Node v22.23.1 and
+Command `npm test`, run on 2026-11-29 01:35 IST, after the style-only polish, on Windows 11 with Node v22.23.1 and
 Playwright 1.65.1. Raw output is in [docs/test-run-output.txt](docs/test-run-output.txt).
 
 | Test | Chromium | WebKit | Mobile (Pixel 7) |
@@ -102,7 +102,7 @@ Playwright 1.65.1. Raw output is in [docs/test-run-output.txt](docs/test-run-out
 | TC-08 + stops at 99, "Max 99 per item" | ✅ | ✅ | ✅ |
 | TC-09 No horizontal scroll at 375px | skipped (mobile only) | skipped (mobile only) | ✅ |
 
-**Total: 27 tests: 25 passed, 2 skipped (by design), 0 failed. Time 28.7 s with 3 workers.**
+**Total: 27 tests: 25 passed, 2 skipped (by design), 0 failed. Time 21.0 s with 3 workers.**
 
 Evidence screenshots (written by the tests):
 

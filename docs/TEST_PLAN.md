@@ -114,6 +114,8 @@ catches a real duplicate-order bug and is not passing by accident.
 Run by hand in Chrome on 29 Nov 2026, against `index.html` served locally. Screenshots are in
 `docs/evidence/manual/`.
 
+> Manual tests were run before a style-only polish; behaviour unchanged; all automated tests re-run after.
+
 | ID | Scenario | Steps | Expected | Actual | Result | Evidence |
 |---|---|---|---|---|---|---|
 | MT-01 | Empty cart | Leave the cart empty, type a name, click Place Order | Checkout blocked, clear message, name kept, no order | Empty-cart error shown, name kept, no order placed | **PASS** | MT-01.png |
